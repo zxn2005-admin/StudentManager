@@ -31,6 +31,9 @@ public class Student {
     @TableField(exist = false)
     private String clazzName;
 
+    @TableField(exist = false)
+    private Clazz clazz;
+
     private Integer status;
 
     @TableField(fill = FieldFill.INSERT)

@@ -1,6 +1,7 @@
 package com.example.studentmanager.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.studentmanager.common.PageResult;
 import com.example.studentmanager.common.Result;
@@ -27,7 +28,7 @@ public class StudentCourseController {
             @RequestParam(required = false) Long courseId,
             @RequestParam(required = false) String semester) {
         Page<StudentCourse> page = new Page<>(current, size);
-        Page<StudentCourse> result = studentCourseService.pageWithDetails(page, studentId, courseId, semester);
+        IPage<StudentCourse> result = studentCourseService.pageWithDetails(page, studentId, courseId, semester);
         return Result.success(new PageResult<>(result.getTotal(), result.getRecords()));
     }
 

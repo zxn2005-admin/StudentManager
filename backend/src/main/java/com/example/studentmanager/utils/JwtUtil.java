@@ -37,7 +37,7 @@ public class JwtUtil {
         } catch (ExpiredJwtException e) {
             return false;
         } catch (Exception e) {
-            return true;
+            return false;
         }
     }
 

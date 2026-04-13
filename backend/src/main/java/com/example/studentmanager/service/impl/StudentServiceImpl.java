@@ -10,6 +10,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.Serializable;
+
 @Service
 public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> implements StudentService {
 
@@ -51,11 +53,13 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
         Student oldStudent = getById(student.getId());
         boolean result = super.updateById(student);
         if (result) {
-            if (oldStudent.getClazzId() != null) {
-                clazzService.updateStudentCount(oldStudent.getClazzId());
-            }
-            if (student.getClazzId() != null) {
-                clazzService.updateStudentCount(student.getClazzId());
+            synchronized (LOCK) {
+                if (oldStudent != null && oldStudent.getClazzId() != null) {
+                    clazzService.updateStudentCount(oldStudent.getClazzId());
+                }
+                if (student.getClazzId() != null && !student.getClazzId().equals(oldStudent != null ? oldStudent.getClazzId() : null)) {
+                    clazzService.updateStudentCount(student.getClazzId());
+                }
             }
         }
         return result;
@@ -63,10 +67,10 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
 
     @Override
     @Transactional
-    public boolean removeById(Long id) {
+    public boolean removeById(Serializable id) {
         Student student = getById(id);
         boolean result = super.removeById(id);
-        if (result && student.getClazzId() != null) {
+        if (result && student != null && student.getClazzId() != null) {
             synchronized (LOCK) {
                 clazzService.updateStudentCount(student.getClazzId());
             }

@@ -2,7 +2,9 @@
   <el-container class="layout-container">
     <el-aside width="200px" class="aside">
       <div class="logo">
-        <el-icon size="24" color="#fff"><School /></el-icon>
+        <el-icon size="24" color="#fff">
+          <School />
+        </el-icon>
         <span>学生管理系统</span>
       </div>
       <el-menu
@@ -26,9 +28,13 @@
         <div class="header-right">
           <el-dropdown @command="handleCommand">
             <span class="user-info">
-              <el-icon><UserFilled /></el-icon>
+              <el-icon>
+                <UserFilled />
+              </el-icon>
               {{ userInfo.nickname || userInfo.username }}
-              <el-icon class="el-icon--right"><arrow-down /></el-icon>
+              <el-icon class="el-icon--right">
+                <ArrowDown />
+              </el-icon>
             </span>
             <template #dropdown>
               <el-dropdown-menu>
@@ -46,7 +52,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { HomeFilled, UserFilled, School, Reading, Collection, ArrowDown } from '@element-plus/icons-vue'
@@ -54,7 +60,23 @@ import { HomeFilled, UserFilled, School, Reading, Collection, ArrowDown } from '
 const route = useRoute()
 const router = useRouter()
 
-const userInfo = ref(JSON.parse(localStorage.getItem('user') || '{}'))
+const userInfo = ref({})
+
+const loadUserInfo = () => {
+  try {
+    const userStr = localStorage.getItem('user')
+    if (userStr) {
+      userInfo.value = JSON.parse(userStr)
+    }
+  } catch (e) {
+    console.error('解析用户信息失败:', e)
+    userInfo.value = {}
+  }
+}
+
+onMounted(() => {
+  loadUserInfo()
+})
 
 const menuItems = computed(() => {
   return router.getRoutes()
@@ -130,3 +152,4 @@ const handleCommand = (command) => {
   gap: 8px;
   color: #606266;
 }
+</style>
