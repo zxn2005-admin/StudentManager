@@ -1,0 +1,1 @@
+import{r}from"./request-BdxX4V5d.js";const o=e=>r({url:"/course/page",method:"get",params:e}),u=()=>r({url:"/course/list",method:"get"}),a=e=>r({url:"/course",method:"post",data:e}),d=(e,t)=>r({url:`/course/${e}`,method:"put",data:t}),c=e=>r({url:`/course/${e}`,method:"delete"});export{a,u as b,c as d,o as g,d as u};

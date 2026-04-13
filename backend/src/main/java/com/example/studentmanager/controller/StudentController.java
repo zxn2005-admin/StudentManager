@@ -1,10 +1,13 @@
 package com.example.studentmanager.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.studentmanager.common.PageResult;
 import com.example.studentmanager.common.Result;
+import com.example.studentmanager.entity.Clazz;
 import com.example.studentmanager.entity.Student;
+import com.example.studentmanager.service.ClazzService;
 import com.example.studentmanager.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -30,7 +33,7 @@ public class StudentController {
             @RequestParam(required = false) String studentNo,
             @RequestParam(required = false) Long clazzId) {
         Page<Student> page = new Page<>(current, size);
-        Page<Student> result = studentService.pageWithClazz(page, name, studentNo, clazzId);
+        IPage<Student> result = studentService.pageWithClazz(page, name, studentNo, clazzId);
         
         result.getRecords().forEach(student -> {
             if (student.getClazzId() != null) {

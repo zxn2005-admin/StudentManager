@@ -4,13 +4,14 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.example.studentmanager.entity.User;
 import com.example.studentmanager.mapper.UserMapper;
 import com.example.studentmanager.service.UserService;
+import jakarta.annotation.PostConstruct;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
 
-    private BCryptPasswordEncoder passwordEncoder;
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     @Override
     public User login(String username, String password) {
@@ -21,7 +22,6 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         if (user.getStatus() != 1) {
             return null;
         }
-        String encodedPassword = passwordEncoder.encode(password);
         if (!passwordEncoder.matches(password, user.getPassword())) {
             return null;
         }

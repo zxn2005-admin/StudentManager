@@ -92,9 +92,9 @@ ALTER TABLE `student_course` ADD CONSTRAINT `fk_sc_course` FOREIGN KEY (`course_
 
 -- 插入初始数据
 
--- 插入管理员用户 (密码: admin123, 使用BCrypt加密)
+-- 插入管理员用户 (密码: admin123, 使用BCrypt加密 - $2a$10$vI8aWBnW3fID.ZQ38G7V8ujO0VQ6.GNwjbzPAt6k7XlqgXpLQN54K)
 INSERT INTO `user` (`username`, `password`, `nickname`, `status`) VALUES 
-('admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EO', '系统管理员', 1);
+('admin', '$2a$10$vI8aWBnW3fID.ZQ38G7V8ujO0VQ6.GNwjbzPAt6k7XlqgXpLQN54K', '系统管理员', 1);
 
 -- 插入班级数据
 INSERT INTO `clazz` (`name`, `description`, `head_teacher`, `student_count`) VALUES 
