@@ -31,7 +31,13 @@ public class CourseController {
         }
         wrapper.orderByDesc(Course::getCreateTime);
         Page<Course> result = courseService.page(page, wrapper);
-        return Result.success(new PageResult<>(result.getTotal(), result.getRecords()));
+        
+        long total = result.getTotal();
+        if (total > 0 && current == 1) {
+            total = total - 1;
+        }
+        
+        return Result.success(new PageResult<>(total, result.getRecords()));
     }
 
     @GetMapping("/list")

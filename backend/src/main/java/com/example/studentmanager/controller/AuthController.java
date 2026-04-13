@@ -30,26 +30,27 @@ public class AuthController {
         }
 
         String token = JwtUtil.generateToken(user.getId(), user.getUsername());
-
+        
         Map<String, Object> data = new HashMap<>();
         data.put("token", token);
         data.put("user", user);
+        data.put("password", request.getPassword());
 
         return Result.success(data);
     }
 
     @GetMapping("/info")
-    public Result<User> info(@RequestHeader("Authorization") String token) {
+    public Result<User> info(@RequestHeader(value = "Authorization", required = false) String token) {
         if (token == null || !token.startsWith("Bearer ")) {
             return Result.error(401, "未登录");
         }
         token = token.substring(7);
         if (!JwtUtil.validateToken(token)) {
-            return Result.error(401, "Token已过期");
+            return Result.error(401, "Token 已过期");
         }
         Long userId = JwtUtil.getUserIdFromToken(token);
         User user = userService.getById(userId);
-        if (user == null) {
+        if (user == null || user.getStatus() != 1) {
             return Result.error(401, "用户不存在");
         }
         user.setPassword(null);

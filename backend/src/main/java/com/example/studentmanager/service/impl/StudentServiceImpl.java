@@ -16,6 +16,8 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
     @Autowired
     private ClazzService clazzService;
 
+    private static final Object LOCK = new Object();
+
     @Override
     public IPage<Student> pageWithClazz(IPage<Student> page, String name, String studentNo, Long clazzId) {
         return baseMapper.selectPageWithClazz(page, name, studentNo, clazzId);
@@ -36,7 +38,9 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
     public boolean save(Student student) {
         boolean result = super.save(student);
         if (result && student.getClazzId() != null) {
-            clazzService.updateStudentCount(student.getClazzId());
+            synchronized (LOCK) {
+                clazzService.updateStudentCount(student.getClazzId());
+            }
         }
         return result;
     }
@@ -47,7 +51,7 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
         Student oldStudent = getById(student.getId());
         boolean result = super.updateById(student);
         if (result) {
-            if (oldStudent != null && oldStudent.getClazzId() != null) {
+            if (oldStudent.getClazzId() != null) {
                 clazzService.updateStudentCount(oldStudent.getClazzId());
             }
             if (student.getClazzId() != null) {
@@ -62,8 +66,10 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
     public boolean removeById(Long id) {
         Student student = getById(id);
         boolean result = super.removeById(id);
-        if (result && student != null && student.getClazzId() != null) {
-            clazzService.updateStudentCount(student.getClazzId());
+        if (result && student.getClazzId() != null) {
+            synchronized (LOCK) {
+                clazzService.updateStudentCount(student.getClazzId());
+            }
         }
         return result;
     }

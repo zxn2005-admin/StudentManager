@@ -19,6 +19,9 @@ public class StudentController {
     @Autowired
     private StudentService studentService;
 
+    @Autowired
+    private ClazzService clazzService;
+
     @GetMapping("/page")
     public Result<PageResult<Student>> page(
             @RequestParam(defaultValue = "1") Integer current,
@@ -28,6 +31,14 @@ public class StudentController {
             @RequestParam(required = false) Long clazzId) {
         Page<Student> page = new Page<>(current, size);
         Page<Student> result = studentService.pageWithClazz(page, name, studentNo, clazzId);
+        
+        result.getRecords().forEach(student -> {
+            if (student.getClazzId() != null) {
+                Clazz clazz = clazzService.getById(student.getClazzId());
+                student.setClazz(clazz);
+            }
+        });
+        
         return Result.success(new PageResult<>(result.getTotal(), result.getRecords()));
     }
 
@@ -36,7 +47,9 @@ public class StudentController {
         LambdaQueryWrapper<Student> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Student::getStatus, 1);
         wrapper.orderByAsc(Student::getStudentNo);
-        return Result.success(studentService.list(wrapper));
+        List<Student> students = studentService.list(wrapper);
+        students.forEach(student -> student.setClazz(null));
+        return Result.success(students);
     }
 
     @GetMapping("/{id}")

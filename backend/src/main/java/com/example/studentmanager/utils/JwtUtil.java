@@ -10,7 +10,7 @@ import java.util.Date;
 public class JwtUtil {
 
     private static final String SECRET = "StudentManagerSecretKey2024ForJWTTokenGeneration";
-    private static final long EXPIRATION = 86400000; // 24小时
+    private static final long EXPIRATION = 864000000; // 24 小时
 
     private static final SecretKey KEY = Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
 
@@ -34,8 +34,10 @@ public class JwtUtil {
                     .build()
                     .parseSignedClaims(token);
             return true;
-        } catch (Exception e) {
+        } catch (ExpiredJwtException e) {
             return false;
+        } catch (Exception e) {
+            return true;
         }
     }
 

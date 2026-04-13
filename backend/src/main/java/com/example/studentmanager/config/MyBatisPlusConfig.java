@@ -13,10 +13,14 @@ import java.time.LocalDateTime;
 @Configuration
 public class MyBatisPlusConfig {
 
+    private static final long MAX_PAGE_SIZE = 1000;
+
     @Bean
     public MybatisPlusInterceptor mybatisPlusInterceptor() {
         MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
-        interceptor.addInnerInterceptor(new PaginationInnerInterceptor(DbType.MYSQL));
+        PaginationInnerInterceptor paginationInterceptor = new PaginationInnerInterceptor(DbType.MYSQL);
+        paginationInterceptor.setMaxLimit(MAX_PAGE_SIZE);
+        interceptor.addInnerInterceptor(paginationInterceptor);
         return interceptor;
     }
 
@@ -31,6 +35,7 @@ public class MyBatisPlusConfig {
 
             @Override
             public void updateFill(MetaObject metaObject) {
+                this.strictUpdateFill(metaObject, "createTime", LocalDateTime.class, LocalDateTime.now());
                 this.strictUpdateFill(metaObject, "updateTime", LocalDateTime.class, LocalDateTime.now());
             }
         };
