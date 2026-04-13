@@ -24,12 +24,12 @@ public class StudentCourseServiceImpl extends ServiceImpl<StudentCourseMapper, S
 
     @Override
     public List<StudentCourse> listByStudentId(Long studentId) {
-        return baseMapper.selectByStudentId(null);
+        return baseMapper.selectByStudentId(studentId);
     }
 
     @Override
     public List<StudentCourse> listByCourseId(Long courseId) {
-        return baseMapper.selectByCourseId(null);
+        return baseMapper.selectByCourseId(courseId);
     }
 
 }
