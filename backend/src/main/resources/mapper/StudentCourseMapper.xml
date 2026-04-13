@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.studentmanager.mapper.StudentCourseMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.studentmanager.entity.StudentCourse">
+        <id column="id" property="id"/>
+        <result column="student_id" property="studentId"/>
+        <result column="student_name" property="studentName"/>
+        <result column="student_no" property="studentNo"/>
+        <result column="course_id" property="courseId"/>
+        <result column="course_name" property="courseName"/>
+        <result column="course_no" property="courseNo"/>
+        <result column="score" property="score"/>
+        <result column="semester" property="semester"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectPageWithDetails" resultMap="BaseResultMap">
+        SELECT sc.*, s.name as student_name, s.student_no, c.name as course_name, c.course_no
+        FROM student_course sc
+        LEFT JOIN student s ON sc.student_id = s.id
+        LEFT JOIN course c ON sc.course_id = c.id
+        <where>
+            <if test="studentId != null">
+                AND sc.student_id = #{studentId}
+            </if>
+            <if test="courseId != null">
+                AND sc.course_id = #{courseId}
+            </if>
+            <if test="semester != null and semester != ''">
+                AND sc.semester = #{semester}
+            </if>
+        </where>
+        ORDER BY sc.create_time DESC
+    </select>
+
+</mapper>
