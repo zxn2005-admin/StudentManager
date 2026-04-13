@@ -11,12 +11,6 @@ public class ClazzServiceImpl extends ServiceImpl<ClazzMapper, Clazz> implements
 
     @Override
     public void updateStudentCount(Long clazzId) {
-        updateStudentCountWithSync(clazzId);
-    }
-
-    private void updateStudentCountWithSync(Long clazzId) {
-        synchronized (this) {
-            baseMapper.updateStudentCount(clazzId);
-        }
+        baseMapper.updateStudentCount(clazzId);
     }
 }

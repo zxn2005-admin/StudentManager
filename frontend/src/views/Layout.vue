@@ -54,17 +54,27 @@ import { HomeFilled, UserFilled, School, Reading, Collection, ArrowDown } from '
 const route = useRoute()
 const router = useRouter()
 
-const userInfo = ref(JSON.parse(localStorage.getItem('user') || '{}'))
+const getUserInfo = () => {
+  try {
+    const userStr = localStorage.getItem('user')
+    if (userStr) {
+      return JSON.parse(userStr)
+    }
+  } catch (e) {
+    console.error('解析用户信息失败', e)
+  }
+  return {}
+}
 
-const menuItems = computed(() => {
-  return router.getRoutes()
-    .find(r => r.name === 'Layout')
-    ?.children.map(child => ({
-      path: child.path,
-      title: child.meta?.title,
-      icon: child.meta?.icon
-    })) || []
-})
+const userInfo = ref(getUserInfo())
+
+const menuItems = [
+  { path: '/dashboard', title: '首页', icon: 'HomeFilled' },
+  { path: '/student', title: '学生管理', icon: 'UserFilled' },
+  { path: '/clazz', title: '班级管理', icon: 'School' },
+  { path: '/course', title: '课程管理', icon: 'Reading' },
+  { path: '/student-course', title: '选课管理', icon: 'Collection' }
+]
 
 const handleCommand = (command) => {
   if (command === 'logout') {
@@ -130,3 +140,4 @@ const handleCommand = (command) => {
   gap: 8px;
   color: #606266;
 }
+</style>

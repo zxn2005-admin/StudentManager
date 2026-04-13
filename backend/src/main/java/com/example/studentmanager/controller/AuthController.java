@@ -33,8 +33,8 @@ public class AuthController {
         
         Map<String, Object> data = new HashMap<>();
         data.put("token", token);
+        user.setPassword(null);
         data.put("user", user);
-        data.put("password", request.getPassword());
 
         return Result.success(data);
     }
