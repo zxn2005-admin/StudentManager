@@ -28,7 +28,7 @@
             <span class="user-info">
               <el-icon><UserFilled /></el-icon>
               {{ userInfo.nickname || userInfo.username }}
-              <el-icon class="el-icon--right"><arrow-down /></el-icon>
+              <el-icon class="el-icon--right"><ArrowDown /></el-icon>
             </span>
             <template #dropdown>
               <el-dropdown-menu>
@@ -46,7 +46,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { HomeFilled, UserFilled, School, Reading, Collection, ArrowDown } from '@element-plus/icons-vue'
@@ -54,16 +54,29 @@ import { HomeFilled, UserFilled, School, Reading, Collection, ArrowDown } from '
 const route = useRoute()
 const router = useRouter()
 
-const userInfo = ref(JSON.parse(localStorage.getItem('user') || '{}'))
+const safeParseJSON = (str, defaultValue = {}) => {
+  try {
+    return str ? JSON.parse(str) : defaultValue
+  } catch (e) {
+    console.warn('JSON parse error, using default value')
+    return defaultValue
+  }
+}
+
+const userInfo = ref(safeParseJSON(localStorage.getItem('user'), {}))
 
 const menuItems = computed(() => {
-  return router.getRoutes()
-    .find(r => r.name === 'Layout')
-    ?.children.map(child => ({
+  const layoutRoute = router.getRoutes().find(r => r.name === 'Layout')
+  if (!layoutRoute || !layoutRoute.children) {
+    return []
+  }
+  return layoutRoute.children
+    .filter(child => child.meta && child.meta.title)
+    .map(child => ({
       path: child.path,
       title: child.meta?.title,
       icon: child.meta?.icon
-    })) || []
+    }))
 })
 
 const handleCommand = (command) => {
@@ -130,3 +143,4 @@ const handleCommand = (command) => {
   gap: 8px;
   color: #606266;
 }
+</style>

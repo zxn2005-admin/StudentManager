@@ -1,0 +1,1 @@
+import{r as e}from"./request-BdxX4V5d.js";const z=t=>e({url:"/clazz/page",method:"get",params:t}),l=()=>e({url:"/clazz/list",method:"get"}),s=t=>e({url:"/clazz",method:"post",data:t}),o=(t,a)=>e({url:`/clazz/${t}`,method:"put",data:a}),u=t=>e({url:`/clazz/${t}`,method:"delete"});export{z as a,s as b,u as d,l as g,o as u};

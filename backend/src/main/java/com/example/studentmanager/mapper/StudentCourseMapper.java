@@ -1,7 +1,7 @@
 package com.example.studentmanager.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.example.studentmanager.entity.StudentCourse;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -12,7 +12,7 @@ import java.util.List;
 @Mapper
 public interface StudentCourseMapper extends BaseMapper<StudentCourse> {
 
-    Page<StudentCourse> selectPageWithDetails(Page<StudentCourse> page,
+    IPage<StudentCourse> selectPageWithDetails(IPage<StudentCourse> page,
                                                @Param("studentId") Long studentId,
                                                @Param("courseId") Long courseId,
                                                @Param("semester") String semester);

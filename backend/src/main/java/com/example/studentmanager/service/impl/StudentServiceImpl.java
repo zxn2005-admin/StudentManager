@@ -49,8 +49,8 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
     @Transactional
     public boolean updateById(Student student) {
         Student oldStudent = getById(student.getId());
-        boolean result = super.updateById(student);
-        if (result) {
+           boolean result = super.updateById(student);
+        if (result && oldStudent != null) {
             if (oldStudent.getClazzId() != null) {
                 clazzService.updateStudentCount(oldStudent.getClazzId());
             }
@@ -61,12 +61,11 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
         return result;
     }
 
-    @Override
     @Transactional
     public boolean removeById(Long id) {
         Student student = getById(id);
         boolean result = super.removeById(id);
-        if (result && student.getClazzId() != null) {
+        if (result && student != null && student.getClazzId() != null) {
             synchronized (LOCK) {
                 clazzService.updateStudentCount(student.getClazzId());
             }
